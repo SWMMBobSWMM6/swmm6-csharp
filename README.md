@@ -34,6 +34,8 @@ Nothing in the generated engine is edited by hand. Where the output depends on t
 strtod, sscanf, the order of a hash table's nodes, introsort's swaps), the runtime reproduces glibc and libstdc++
 exactly; the checks in `tests/` compare it with them case by case.
 
+The math functions are glibc's own, not translations. `System.Math` (Pow, Exp, Log, Sin, Cos and the rest) is, on Linux, the .NET runtime calling the C library's libm; the few libm functions .NET implements in managed code or lacks (hypot, fmod, round, expm1, log1p, remainder and others) are called from `libm.so.6` directly through `DllImport` (`cs/runtime/Misc.cs`, class `LibM`). So the port uses the same glibc math as the C++ engine it is gated against.
+
 ## Build and run
 
 Needs the .NET 8 SDK. Build: `cs/build.sh`. Then run a model the way the C++ command line runs it:
